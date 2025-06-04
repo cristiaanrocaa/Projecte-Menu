@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react'; // Changed from 'react-dom' to 'react' for useFormState, and renamed to useActionState
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -28,7 +28,7 @@ function SubmitButton() {
 }
 
 export default function RecommendationForm() {
-  const [state, formAction] = useFormState(getDishRecommendations, initialState);
+  const [state, formAction] = useActionState(getDishRecommendations, initialState); // Changed from useFormState to useActionState
   const { toast } = useToast();
 
   useEffect(() => {
