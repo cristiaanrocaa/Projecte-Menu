@@ -24,14 +24,15 @@ const DietaryIcon = ({ tag }: { tag: string }) => {
 
 const DishCard = ({ dish }: DishCardProps) => {
   return (
-    <Card className="flex flex-col h-full overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out">
+    <Card className="flex flex-col h-full overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out group">
       <CardHeader className="p-0">
         <div className="aspect-video relative w-full">
           <Image
             src={dish.imageUrl}
             alt={dish.name}
-            layout="fill"
-            objectFit="cover"
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            style={{ objectFit: 'cover' }}
             data-ai-hint={dish.imageHint || 'food item'}
             className="transition-transform duration-300 group-hover:scale-105"
           />
