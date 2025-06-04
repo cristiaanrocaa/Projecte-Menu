@@ -7,7 +7,7 @@ interface DishListProps {
 
 const DishList = ({ dishes }: DishListProps) => {
   if (dishes.length === 0) {
-    return <p className="text-center text-muted-foreground py-8">No dishes found. Try a different search!</p>;
+    return <p className="text-center text-muted-foreground py-8">No se encontraron platos. ¡Intenta una búsqueda diferente!</p>;
   }
 
   return (

@@ -4,7 +4,7 @@ import { recommendDishes, type RecommendDishesInput, type RecommendDishesOutput 
 import { z } from 'zod';
 
 const RecommendationFormSchema = z.object({
-  preferences: z.string().min(5, { message: "Preferences must be at least 5 characters long." }),
+  preferences: z.string().min(5, { message: "Las preferencias deben tener al menos 5 caracteres." }),
   dietaryRestrictions: z.string().optional(),
   searchHistory: z.string().optional(),
 });
@@ -32,7 +32,7 @@ export async function getDishRecommendations(
 
   if (!validatedFields.success) {
     return {
-      message: "Validation failed. Please check your inputs.",
+      message: "Falló la validación. Por favor revisa tus entradas.",
       recommendations: null,
       errors: validatedFields.error.flatten().fieldErrors,
       isError: true,
@@ -49,21 +49,21 @@ export async function getDishRecommendations(
     const result: RecommendDishesOutput = await recommendDishes(input);
     if (result.dishes && result.dishes.length > 0) {
       return {
-        message: "Here are your personalized recommendations!",
+        message: "¡Aquí tienes tus recomendaciones personalizadas!",
         recommendations: result.dishes,
         isError: false,
       };
     } else {
       return {
-        message: "No recommendations found based on your criteria. Try broadening your preferences!",
+        message: "No se encontraron recomendaciones basadas en tus criterios. ¡Intenta ampliar tus preferencias!",
         recommendations: [],
         isError: false, // Not an error, just no results
       };
     }
   } catch (error) {
-    console.error("Error getting dish recommendations:", error);
+    console.error("Error al obtener recomendaciones de platos:", error);
     return {
-      message: "An error occurred while fetching recommendations. Please try again later.",
+      message: "Ocurrió un error al buscar recomendaciones. Por favor, inténtalo de nuevo más tarde.",
       recommendations: null,
       isError: true,
     };

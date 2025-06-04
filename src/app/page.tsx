@@ -52,8 +52,8 @@ export default function HomePage() {
     return (
       <div className="space-y-8">
         <div className="text-center">
-          <h1 className="text-4xl font-headline font-bold text-primary mb-2">Discover Your Next Favorite Meal</h1>
-          <p className="text-lg text-muted-foreground">Explore our diverse menu and find dishes tailored to your taste.</p>
+          <h1 className="text-4xl font-headline font-bold text-primary mb-2">Descubre Tu Próxima Comida Favorita</h1>
+          <p className="text-lg text-muted-foreground">Explora nuestro diverso menú y encuentra platos a tu medida.</p>
         </div>
         <div className="animate-pulse">
           <div className="relative mb-8">
@@ -77,8 +77,8 @@ export default function HomePage() {
   return (
     <div className="space-y-8">
       <div className="text-center">
-        <h1 className="text-4xl font-headline font-bold text-primary mb-2">Discover Your Next Favorite Meal</h1>
-        <p className="text-lg text-muted-foreground">Explore our diverse menu and find dishes tailored to your taste.</p>
+        <h1 className="text-4xl font-headline font-bold text-primary mb-2">Descubre Tu Próxima Comida Favorita</h1>
+        <p className="text-lg text-muted-foreground">Explora nuestro diverso menú y encuentra platos a tu medida.</p>
       </div>
 
       <SearchBar onSearchChange={setSearchQuery} />
@@ -89,9 +89,9 @@ export default function HomePage() {
           value={selectedCuisine}
           onChange={(e) => setSelectedCuisine(e.target.value)}
           className="p-2 border rounded-md bg-card text-foreground focus:ring-primary focus:border-primary"
-          aria-label="Filter by cuisine"
+          aria-label="Filtrar por tipo de cocina"
         >
-          <option value="">All Cuisines</option>
+          <option value="">Todas las Cocinas</option>
           {cuisineTypes.map(cuisine => (
             <option key={cuisine} value={cuisine}>{cuisine}</option>
           ))}
@@ -100,15 +100,15 @@ export default function HomePage() {
           value={selectedDietaryTag}
           onChange={(e) => setSelectedDietaryTag(e.target.value)}
           className="p-2 border rounded-md bg-card text-foreground focus:ring-primary focus:border-primary"
-          aria-label="Filter by dietary tag"
+          aria-label="Filtrar por etiqueta dietética"
         >
-          <option value="">All Dietary Needs</option>
+          <option value="">Todas las Necesidades Dietéticas</option>
           {dietaryTags.map(tag => (
             <option key={tag} value={tag}>{tag}</option>
           ))}
         </select>
         {(selectedCuisine || selectedDietaryTag) && (
-          <Button variant="ghost" onClick={() => {setSelectedCuisine(''); setSelectedDietaryTag('');}}>Clear Filters</Button>
+          <Button variant="ghost" onClick={() => {setSelectedCuisine(''); setSelectedDietaryTag('');}}>Limpiar Filtros</Button>
         )}
       </div>
       

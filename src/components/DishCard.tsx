@@ -48,7 +48,7 @@ const DishCard = ({ dish }: DishCardProps) => {
             </Badge>
           ))}
         </div>
-         <p className="text-xs text-muted-foreground"><span className="font-semibold">Cuisine:</span> {dish.cuisine}</p>
+         <p className="text-xs text-muted-foreground"><span className="font-semibold">Cocina:</span> {dish.cuisine}</p>
       </CardContent>
       {dish.price && (
         <CardFooter className="p-4 pt-0">

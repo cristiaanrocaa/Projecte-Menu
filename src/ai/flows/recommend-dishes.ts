@@ -15,21 +15,21 @@ import {z} from 'genkit';
 const RecommendDishesInputSchema = z.object({
   preferences: z
     .string()
-    .describe('The user preferences for the dish recommendation.'),
+    .describe('Las preferencias del usuario para la recomendación de platos.'),
   dietaryRestrictions: z
     .string()
-    .describe('The user dietary restrictions for the dish recommendation.'),
+    .describe('Las restricciones dietéticas del usuario para la recomendación de platos.'),
   searchHistory: z
     .string()
     .optional()
-    .describe('The user search history for the dish recommendation.'),
+    .describe('El historial de búsqueda del usuario para la recomendación de platos.'),
 });
 export type RecommendDishesInput = z.infer<typeof RecommendDishesInputSchema>;
 
 const RecommendDishesOutputSchema = z.object({
   dishes: z
     .array(z.string())
-    .describe('The recommended dishes based on the input.'),
+    .describe('Los platos recomendados basados en la entrada.'),
 });
 export type RecommendDishesOutput = z.infer<typeof RecommendDishesOutputSchema>;
 
@@ -41,13 +41,13 @@ const prompt = ai.definePrompt({
   name: 'recommendDishesPrompt',
   input: {schema: RecommendDishesInputSchema},
   output: {schema: RecommendDishesOutputSchema},
-  prompt: `You are an intelligent menu assistant that recommends dishes based on user preferences and dietary restrictions.
+  prompt: `Eres un asistente de menú inteligente que recomienda platos basados en las preferencias del usuario y restricciones dietéticas.
 
-  User Preferences: {{{preferences}}}
-  Dietary Restrictions: {{{dietaryRestrictions}}}
-  Search History: {{#if searchHistory}}{{{searchHistory}}}{{else}}No search history{{/if}}
+  Preferencias del Usuario: {{{preferences}}}
+  Restricciones Dietéticas: {{{dietaryRestrictions}}}
+  Historial de Búsqueda: {{#if searchHistory}}{{{searchHistory}}}{{else}}Sin historial de búsqueda{{/if}}
 
-  Based on the above information, recommend a list of dishes that the user might enjoy. Return the dishes as a list of strings.
+  Basado en la información anterior, recomienda una lista de platos que el usuario podría disfrutar. Devuelve los platos como una lista de cadenas de texto.
   `,
 });
 

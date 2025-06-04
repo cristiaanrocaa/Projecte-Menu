@@ -5,8 +5,8 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'MenuSage - Your Intelligent Food Guide',
-  description: 'Personalized dish recommendations and AI chat for all your food queries.',
+  title: 'MenuSage - Tu Guía Gastronómica Inteligente',
+  description: 'Recomendaciones de platos personalizadas y chat con IA para todas tus consultas sobre comida.',
 };
 
 export default function RootLayout({
@@ -15,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="es">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

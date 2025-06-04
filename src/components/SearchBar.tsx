@@ -9,7 +9,7 @@ interface SearchBarProps {
   placeholder?: string;
 }
 
-const SearchBar = ({ onSearchChange, placeholder = "Search by name, ingredient, or cuisine..." }: SearchBarProps) => {
+const SearchBar = ({ onSearchChange, placeholder = "Buscar por nombre, ingrediente o tipo de cocina..." }: SearchBarProps) => {
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     onSearchChange(event.target.value);
   };
@@ -22,7 +22,7 @@ const SearchBar = ({ onSearchChange, placeholder = "Search by name, ingredient, 
         placeholder={placeholder}
         onChange={handleInputChange}
         className="pl-10 pr-4 py-3 text-base rounded-lg shadow-sm focus:ring-2 focus:ring-primary"
-        aria-label="Search dishes"
+        aria-label="Buscar platos"
       />
     </div>
   );

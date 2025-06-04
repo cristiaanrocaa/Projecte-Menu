@@ -4,9 +4,9 @@ import { Button } from '@/components/ui/button';
 import { Home, CookingPot, MessagesSquare } from 'lucide-react';
 
 const navLinks = [
-  { href: '/', label: 'Home', icon: <Home /> },
-  { href: '/recommendations', label: 'Recommendations', icon: <CookingPot /> },
-  { href: '/chat', label: 'AI Chat', icon: <MessagesSquare /> },
+  { href: '/', label: 'Inicio', icon: <Home /> },
+  { href: '/recommendations', label: 'Recomendaciones', icon: <CookingPot /> },
+  { href: '/chat', label: 'Chat IA', icon: <MessagesSquare /> },
 ];
 
 const Header = () => {
