@@ -8,33 +8,33 @@ body {
 
 @layer base {
   :root {
-    --background: 34 78% 91%; /* Soft Peach */
-    --foreground: 20 30% 25%; /* Dark Brown */
+    --background: 130 60% 95%; /* Very light minty green */
+    --foreground: 130 30% 20%; /* Dark forest green */
 
-    --card: 34 70% 95%; /* Lighter Peach / Off-white */
-    --card-foreground: 20 30% 25%; /* Dark Brown */
+    --card: 130 50% 97%; /* Lighter minty green, almost white */
+    --card-foreground: 130 30% 20%; /* Dark forest green */
 
-    --popover: 34 70% 95%; /* Lighter Peach / Off-white */
-    --popover-foreground: 20 30% 25%; /* Dark Brown */
+    --popover: 130 50% 97%; /* Lighter minty green, almost white */
+    --popover-foreground: 130 30% 20%; /* Dark forest green */
 
-    --primary: 16 100% 66%; /* Warm Coral */
-    --primary-foreground: 16 100% 97%; /* Near White / Very Light Coral */
+    --primary: 140 65% 45%; /* Vibrant medium green */
+    --primary-foreground: 140 60% 96%; /* Very light green for contrast */
 
-    --secondary: 34 60% 85%; /* Muted Peach */
-    --secondary-foreground: 20 30% 30%; /* Darker Brown */
+    --secondary: 135 50% 75%; /* Softer medium-light green */
+    --secondary-foreground: 135 30% 25%; /* Darker green for contrast */
 
-    --muted: 34 50% 88%; /* Very Light Peach */
-    --muted-foreground: 20 25% 50%; /* Softer Brown */
+    --muted: 130 40% 90%; /* Very light desaturated green */
+    --muted-foreground: 130 25% 55%; /* Medium-dark desaturated green */
 
-    --accent: 147 45% 49%; /* Sea Green */
-    --accent-foreground: 147 45% 97%; /* Near White / Very Light Green */
+    --accent: 150 70% 40%; /* Slightly bluer vibrant green */
+    --accent-foreground: 150 60% 95%; /* Very light green for contrast */
 
     --destructive: 0 70% 55%; /* Standard Red */
     --destructive-foreground: 0 0% 98%; /* White */
 
-    --border: 34 50% 80%; /* Darker Peach for borders */
-    --input: 34 60% 87%; /* Lighter Peach for input backgrounds */
-    --ring: 147 45% 49%; /* Sea Green for focus rings */
+    --border: 130 40% 80%; /* Light-medium desaturated green */
+    --input: 130 50% 92%; /* Light green for input backgrounds */
+    --ring: 140 65% 45%; /* Vibrant medium green for focus rings */
 
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
@@ -43,46 +43,44 @@ body {
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
 
-    --sidebar-background: 34 75% 93%;
-    --sidebar-foreground: 20 30% 25%;
-    --sidebar-primary: 16 100% 66%;
-    --sidebar-primary-foreground: 16 100% 97%;
-    --sidebar-accent: 147 45% 49%;
-    --sidebar-accent-foreground: 147 45% 97%;
-    --sidebar-border: 34 50% 80%;
-    --sidebar-ring: 147 45% 49%;
+    --sidebar-background: 130 55% 93%; /* Slightly darker/more saturated minty green */
+    --sidebar-foreground: 130 30% 20%; /* Dark forest green */
+    --sidebar-primary: 140 65% 45%; /* Vibrant medium green */
+    --sidebar-primary-foreground: 140 60% 96%; /* Very light green */
+    --sidebar-accent: 150 70% 40%; /* Slightly bluer vibrant green */
+    --sidebar-accent-foreground: 150 60% 95%; /* Very light green */
+    --sidebar-border: 130 40% 78%; /* Slightly darker green border */
+    --sidebar-ring: 140 65% 45%; /* Vibrant medium green */
   }
 
   .dark {
-    /* Defining dark mode based on the light theme for completeness, though not explicitly requested for inversion.
-       Adjust these to a suitable dark theme if needed. For now, make them a bit darker. */
-    --background: 20 30% 10%; 
-    --foreground: 34 78% 85%;
+    --background: 130 30% 10%; /* Very dark desaturated green */
+    --foreground: 130 60% 90%; /* Light minty green */
 
-    --card: 20 30% 15%;
-    --card-foreground: 34 78% 85%;
+    --card: 130 30% 15%; /* Darker green, slightly off background */
+    --card-foreground: 130 60% 90%; /* Light minty green */
 
-    --popover: 20 30% 15%;
-    --popover-foreground: 34 78% 85%;
+    --popover: 130 30% 15%; /* Darker green, slightly off background */
+    --popover-foreground: 130 60% 90%; /* Light minty green */
 
-    --primary: 16 100% 50%; /* Darker Coral */
-    --primary-foreground: 16 100% 95%;
+    --primary: 140 60% 55%; /* Vibrant medium-light green */
+    --primary-foreground: 140 20% 15%; /* Very dark green for contrast */
 
-    --secondary: 20 30% 25%;
-    --secondary-foreground: 34 78% 85%;
+    --secondary: 135 40% 30%; /* Darker muted green */
+    --secondary-foreground: 135 60% 85%; /* Lighter green for contrast */
 
-    --muted: 20 30% 20%;
-    --muted-foreground: 34 50% 70%;
+    --muted: 130 30% 20%; /* Dark desaturated green */
+    --muted-foreground: 130 40% 65%; /* Medium-light desaturated green */
 
-    --accent: 147 45% 35%; /* Darker Sea Green */
-    --accent-foreground: 147 45% 95%;
+    --accent: 150 65% 50%; /* Vibrant, slightly bluer green */
+    --accent-foreground: 150 20% 10%; /* Very dark green for contrast */
 
-    --destructive: 0 60% 45%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 60% 50%; /* Adjusted red */
+    --destructive-foreground: 0 0% 98%; /* White */
 
-    --border: 20 30% 25%;
-    --input: 20 30% 22%;
-    --ring: 147 45% 35%;
+    --border: 130 30% 25%; /* Dark desaturated green */
+    --input: 130 30% 18%; /* Dark green for input backgrounds */
+    --ring: 140 60% 55%; /* Vibrant medium-light green for focus rings */
 
     --chart-1: 12 70% 50%;
     --chart-2: 173 50% 30%;
@@ -90,14 +88,14 @@ body {
     --chart-4: 43 70% 55%;
     --chart-5: 27 80% 55%;
 
-    --sidebar-background: 20 30% 12%;
-    --sidebar-foreground: 34 75% 88%;
-    --sidebar-primary: 16 100% 50%;
-    --sidebar-primary-foreground: 16 100% 95%;
-    --sidebar-accent: 147 45% 35%;
-    --sidebar-accent-foreground: 147 45% 95%;
-    --sidebar-border: 20 30% 25%;
-    --sidebar-ring: 147 45% 35%;
+    --sidebar-background: 130 30% 12%; /* Different dark green for sidebar */
+    --sidebar-foreground: 130 60% 88%; /* Light minty green */
+    --sidebar-primary: 140 60% 55%; /* Vibrant medium-light green */
+    --sidebar-primary-foreground: 140 20% 15%; /* Very dark green */
+    --sidebar-accent: 150 65% 50%; /* Vibrant, slightly bluer green */
+    --sidebar-accent-foreground: 150 20% 10%; /* Very dark green */
+    --sidebar-border: 130 30% 22%; /* Different dark border */
+    --sidebar-ring: 140 60% 55%; /* Vibrant medium-light green */
   }
 }
 
