@@ -1,7 +1,7 @@
 'use client';
 
 import RecommendationForm from '@/components/RecommendationForm';
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react'; // Updated import
 import { getDishRecommendations, type RecommendationActionState } from './actions';
 import DishCard from '@/components/DishCard';
 import { allDishes } from '@/data/dishes';
@@ -18,20 +18,20 @@ const initialState: RecommendationActionState = {
 export default function RecommendationsPage() {
   // This page uses the form state, but the form itself is in RecommendationForm.
   // We need to reflect the results here. We'll re-use the form state logic from the form component
-  // for displaying results by passing formAction and initial state to a local useFormState hook.
+  // for displaying results by passing formAction and initial state to a local useActionState hook.
   // Note: This is a common pattern. The RecommendationForm component handles its internal form state for submission.
   // This page component now also listens to that same action to display results.
   // A more robust solution might involve a shared context or global state manager for complex scenarios.
 
-  // We call useFormState here again to get the latest state *after* the action linked in RecommendationForm runs.
+  // We call useActionState here again to get the latest state *after* the action linked in RecommendationForm runs.
   // This might seem redundant, but it's a way to react to the form submission that happens in a child.
   // For simplicity and to avoid prop drilling the state down and up, we can consider RecommendationForm
   // to take the recommendations as a prop and this page manages the form state.
   // Let's adjust: RecommendationForm will focus on UI and calling the action. This page will manage state & display.
-  // However, useFormState is designed to be used directly with the form.
-  // The current setup with RecommendationForm having its own useFormState is correct.
-  // This page will *also* use a useFormState to manage the *display* of results from the *same* action.
-  const [state, formAction] = useFormState(getDishRecommendations, initialState);
+  // However, useActionState is designed to be used directly with the form.
+  // The current setup with RecommendationForm having its own useActionState is correct.
+  // This page will *also* use a useActionState to manage the *display* of results from the *same* action.
+  const [state, formAction] = useActionState(getDishRecommendations, initialState); // Updated usage
 
   const recommendedDishesToDisplay: Dish[] = state.recommendations
     ? allDishes.filter(dish => state.recommendations!.includes(dish.name))
