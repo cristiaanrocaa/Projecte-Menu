@@ -1,6 +1,8 @@
+
 'use server';
 
 import { recommendDishes, type RecommendDishesInput, type RecommendDishesOutput } from '@/ai/flows/recommend-dishes';
+import { allDishes } from '@/data/dishes';
 import { z } from 'zod';
 
 const RecommendationFormSchema = z.object({
@@ -39,10 +41,13 @@ export async function getDishRecommendations(
     };
   }
 
+  const dishNames = allDishes.map(dish => dish.name);
+
   const input: RecommendDishesInput = {
     preferences: validatedFields.data.preferences,
     dietaryRestrictions: validatedFields.data.dietaryRestrictions || '',
     searchHistory: validatedFields.data.searchHistory || '',
+    availableDishes: dishNames,
   };
 
   try {
