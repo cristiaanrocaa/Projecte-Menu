@@ -1,7 +1,7 @@
 
 import type { Dish } from '@/types';
 
-const formatDishNameToImageFile = (dishName: string, extension: string = 'png'): string => {
+const formatDishNameToImageFile = (dishName: string, extension: string = 'jpg'): string => {
   let normalizedName = dishName
     .toLowerCase() // Convertir a minúsculas
     .normalize("NFD") // Descomponer acentos y caracteres especiales
@@ -14,7 +14,7 @@ const formatDishNameToImageFile = (dishName: string, extension: string = 'png'):
     .replace(/-+/g, '-') // Reemplazar múltiples guiones consecutivos con uno solo
     .replace(/^-+|-+$/g, ''); // Eliminar guiones al principio o al final
 
-  return `/fotos menus/${normalizedName}.${extension}`;
+  return `/fotos/${normalizedName}.${extension}`;
 };
 
 export const allDishes: Dish[] = [
