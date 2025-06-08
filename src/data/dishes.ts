@@ -2,13 +2,18 @@
 import type { Dish } from '@/types';
 
 const formatDishNameToImageFile = (dishName: string, extension: string = 'png'): string => {
-  const normalizedName = dishName
-    .toLowerCase()
+  let normalizedName = dishName
+    .toLowerCase() // Convertir a minúsculas
     .normalize("NFD") // Descomponer acentos y caracteres especiales
     .replace(/[\u0300-\u036f]/g, "") // Eliminar diacríticos (acentos)
-    .replace(/ñ/g, 'n') // Reemplazar ñ con n
-    .replace(/\s+/g, '-') // Reemplazar espacios con guiones
-    .replace(/[^a-z0-9-]/g, ''); // Eliminar cualquier caracter restante no alfanumérico o guion
+    .replace(/ñ/g, 'n'); // Reemplazar ñ con n
+
+  normalizedName = normalizedName
+    .replace(/\s+/g, '-') // Reemplazar espacios (uno o más) con un solo guion
+    .replace(/[^a-z0-9-]/g, '') // Eliminar cualquier caracter restante no alfanumérico o guion
+    .replace(/-+/g, '-') // Reemplazar múltiples guiones consecutivos con uno solo
+    .replace(/^-+|-+$/g, ''); // Eliminar guiones al principio o al final
+
   return `/fotos menus/${normalizedName}.${extension}`;
 };
 
@@ -433,4 +438,4 @@ export const allDishes: Dish[] = [
   }
 ];
 
-    
+  
