@@ -1,6 +1,9 @@
 
 import type { Dish } from '@/types';
 
+// Función auxiliar para formatear nombres de platos a nombres de archivo de imagen
+// Asegura minúsculas, reemplaza espacios con guiones, elimina acentos y caracteres especiales.
+// Por defecto usa la extensión .jpg si no se especifica otra.
 const formatDishNameToImageFile = (dishName: string, extension: string = 'jpg'): string => {
   let normalizedName = dishName
     .toLowerCase() // Convertir a minúsculas
@@ -437,3 +440,5 @@ export const allDishes: Dish[] = [
     price: '$16.50',
   }
 ];
+
+    
