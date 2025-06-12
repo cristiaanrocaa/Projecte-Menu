@@ -20,6 +20,20 @@ const formatDishNameToImageFile = (dishName: string, extension: string = 'jpg'):
   return `/fotos/${normalizedName}.${extension}`;
 };
 
+// Funciones específicas por extensión
+export const formatDishNameToImageFileWebp = (dishName: string): string => {
+  return formatDishNameToImageFile(dishName, 'webp');
+};
+
+export const formatDishNameToImageFileJpeg = (dishName: string): string => {
+  return formatDishNameToImageFile(dishName, 'jpeg');
+};
+
+export const formatDishNameToImageFilePng = (dishName: string): string => {
+  return formatDishNameToImageFile(dishName, 'png');
+};
+
+
 export const allDishes: Dish[] = [
   {
     id: '1',
@@ -438,5 +452,60 @@ export const allDishes: Dish[] = [
     cuisine: 'Malaya',
     dietaryTags: ['picante'],
     price: '$16.50',
+  },
+  {
+    id: '39',
+    name: 'Katsudon Japonés',
+    description: 'Un cuenco de arroz cubierto con una chuleta de cerdo empanada y frita (tonkatsu), huevo y condimentos.',
+    imageUrl: formatDishNameToImageFile('Katsudon Japonés'),
+    imageHint: 'katsudon bowl',
+    ingredients: ['chuleta de cerdo', 'huevo', 'cebolla', 'arroz', 'salsa dashi', 'salsa de soja', 'mirin'],
+    cuisine: 'Japonesa',
+    dietaryTags: [],
+    price: '$15.50',
+  },
+  {
+    id: '40',
+    name: 'Tiramisú Italiano',
+    description: 'Postre italiano clásico hecho con bizcochos de soletilla mojados en café, capas de una mezcla batida de huevos, azúcar y queso mascarpone, espolvoreado con cacao.',
+    imageUrl: formatDishNameToImageFile('Tiramisú Italiano'),
+    imageHint: 'tiramisu dessert',
+    ingredients: ['bizcochos de soletilla', 'café espresso', 'queso mascarpone', 'huevos', 'azúcar', 'cacao en polvo'],
+    cuisine: 'Postre',
+    dietaryTags: ['vegetariano'],
+    price: '$9.50',
+  },
+  {
+    id: '41',
+    name: 'Bibimbap Coreano',
+    description: 'Un cuenco de arroz coreano cubierto con verduras sazonadas y salteadas, gochujang (pasta de chile), huevo frito y carne en lonchas (generalmente ternera).',
+    imageUrl: formatDishNameToImageFile('Bibimbap Coreano'),
+    imageHint: 'bibimbap bowl',
+    ingredients: ['arroz', 'espinacas', 'zanahorias', 'brotes de soja', 'champiñones', 'ternera', 'huevo', 'gochujang'],
+    cuisine: 'Coreana',
+    dietaryTags: [],
+    price: '$17.00',
+  },
+  {
+    id: '42',
+    name: 'Churros con Chocolate',
+    description: 'Masa frita española, espolvoreada con azúcar y servida con una taza de chocolate caliente espeso para mojar.',
+    imageUrl: formatDishNameToImageFile('Churros con Chocolate'),
+    imageHint: 'churros chocolate',
+    ingredients: ['harina', 'agua', 'sal', 'azúcar', 'aceite para freír', 'chocolate para mojar'],
+    cuisine: 'Postre',
+    dietaryTags: ['vegetariano'],
+    price: '$7.50',
+  },
+  {
+    id: '43',
+    name: 'Samosas Indias',
+    description: 'Pastelitos fritos u horneados con un relleno sabroso, como patatas especiadas, cebollas, guisantes o lentejas.',
+    imageUrl: formatDishNameToImageFile('Samosas Indias'),
+    imageHint: 'indian samosas',
+    ingredients: ['masa', 'patatas', 'guisantes', 'cebolla', 'especias indias (comino, cilantro, cúrcuma)'],
+    cuisine: 'India',
+    dietaryTags: ['vegetariano', 'vegano (si no se usa ghee)'],
+    price: '$6.50',
   }
 ];
