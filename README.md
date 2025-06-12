@@ -1,16 +1,16 @@
 
 # MenuSage - Tu Guía Gastronómica Inteligente
 
-Bienvenido a MenuSage, una aplicación web interactiva diseñada para ayudarte a explorar un menú de restaurante, obtener recomendaciones de platos personalizadas y chatear con un asistente de IA para resolver tus dudas culinarias.
+MenuSage,es una aplicación web interactiva diseñada para ayudarte a explorar un menú de restaurante, obtener recomendaciones de platos personalizadas y chatear con un asistente de IA para resolver tus dudas culinarias.
 
 ## Tecnologías Utilizadas
 
 Este proyecto está construido con un stack moderno y eficiente:
 
 *   **Next.js (v15+):** Framework de React para renderizado del lado del servidor (SSR), generación de sitios estáticos (SSG) y funcionalidades de cliente. Se utiliza el **App Router**.
-*   **React (v18+):** Biblioteca de JavaScript para construir interfaces de usuario.
+*   **React: Biblioteca de JavaScript para construir interfaces de usuario.
 *   **TypeScript:** Superset de JavaScript que añade tipado estático para mejorar la calidad y mantenibilidad del código.
-*   **ShadCN UI:** Colección de componentes de interfaz de usuario reutilizables, construidos sobre Radix UI y Tailwind CSS.
+*   **UI:** Colección de componentes de interfaz de usuario reutilizables, construidos sobre Radix UI y Tailwind CSS.
 *   **Tailwind CSS:** Framework CSS "utility-first" para un diseño rápido y personalizable.
 *   **Genkit (Firebase AI):** Toolkit para construir funcionalidades de IA, integrado con modelos de Google AI (Gemini).
 *   **Lucide React:** Biblioteca de iconos SVG.
@@ -23,9 +23,9 @@ Este proyecto está construido con un stack moderno y eficiente:
     *   Filtra platos por tipo de cocina y necesidades dietéticas.
 2.  **Recomendaciones Personalizadas (IA):**
     *   Ingresa tus preferencias (ej: "me gusta lo picante", "busco algo ligero") y restricciones dietéticas.
-    *   La IA de MenuSage analizará tus entradas y te sugerirá platos del menú que podrían gustarte.
+    *   La IA de MenuSage analiza tus entradas y sugiere platos del menú que podrían gustarte.
 3.  **Chat con IA (MenuSage AI):**
-    *   Haz preguntas en lenguaje natural sobre los platos, ingredientes, opciones sin gluten, alérgenos, etc.
+    *   Haz preguntas sobre los platos, ingredientes, opciones sin gluten, alérgenos, etc.
     *   El asistente de IA, impulsado por Genkit y Gemini, te proporcionará respuestas útiles en español.
 
 ## Configuración y Ejecución del Proyecto
@@ -78,10 +78,10 @@ Sigue estos pasos para poner en marcha MenuSage en tu entorno local:
 
 ## Estructura del Proyecto
 
-Aquí tienes un resumen de las carpetas y archivos clave:
+Resumen de las carpetas y archivos clave:
 
 *   **`/public/`**: Contiene activos estáticos.
-    *   **`/public/fotos/`**: **¡Importante!** Aquí es donde debes colocar las imágenes de los platos. Los nombres de archivo deben seguir un formato específico (ver sección "Gestión de Imágenes").
+    *   **`/public/fotos/`**: Aquí es donde debes colocar las imágenes de los platos. Los nombres de archivo deben seguir un formato específico.
 *   **`/src/`**: Contiene el código fuente principal de la aplicación.
     *   **`/src/app/`**: Corazón de la aplicación con el App Router de Next.js.
         *   **`/src/app/page.tsx`**: Página de inicio, muestra la lista de platos y filtros.
@@ -137,7 +137,7 @@ Las imágenes de los platos se gestionan de dos maneras:
         ```
     *   Existen funciones auxiliares como `formatDishNameToImageFileWebp`, `formatDishNameToImageFileJpeg`, y `formatDishNameToImageFilePng` para mayor conveniencia.
 
-2.  **Imágenes de Foodish API (Opcional y Selectivo):**
+2.  **Imágenes de Foodish API :**
     *   Para ciertos platos (definidos en `src/data/dishes.ts` con la propiedad `foodishCategory`), la aplicación intentará cargar una imagen aleatoria desde la API [Foodish](https://foodish-api.com/).
     *   Si la carga desde la API falla o si un plato no tiene `foodishCategory`, se utilizará la imagen local como fallback.
     *   El componente `DishCard.tsx` maneja esta lógica, mostrando un indicador de carga mientras se busca la imagen de la API.
@@ -155,4 +155,4 @@ Si deseas contribuir al proyecto, por favor sigue los siguientes pasos:
 
 ---
 
-¡Disfruta usando y explorando MenuSage!
+Esto es todo de Menu Ai.
