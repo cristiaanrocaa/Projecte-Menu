@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'foodish-api.com', // Added Foodish API domain
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
