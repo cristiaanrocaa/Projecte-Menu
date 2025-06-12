@@ -440,5 +440,3 @@ export const allDishes: Dish[] = [
     price: '$16.50',
   }
 ];
-
-    
