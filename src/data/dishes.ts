@@ -45,6 +45,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Italiana',
     dietaryTags: ['vegetariano'],
     price: '$12.99',
+    foodishCategory: 'pizza',
   },
   {
     id: '2',
@@ -56,6 +57,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Tailandesa',
     dietaryTags: ['picante'],
     price: '$15.50',
+    // foodishCategory: 'curry', // No hay categoría 'curry' explícita en Foodish API, se usará imagen local
   },
   {
     id: '3',
@@ -89,6 +91,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Mexicana',
     dietaryTags: [],
     price: '$13.25',
+    // foodishCategory: 'taco', // No hay categoría 'taco' explícita, se usará imagen local
   },
   {
     id: '6',
@@ -111,6 +114,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Italiana',
     dietaryTags: [],
     price: '$16.00',
+    foodishCategory: 'pasta',
   },
   {
     id: '8',
@@ -133,6 +137,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Italiana',
     dietaryTags: [],
     price: '$17.00',
+    foodishCategory: 'pasta',
   },
   {
     id: '10',
@@ -188,6 +193,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Japonesa',
     dietaryTags: [],
     price: '$22.00',
+    // foodishCategory: 'sushi', // No hay categoría 'sushi' explícita, se usará imagen local
   },
   {
     id: '15',
@@ -276,6 +282,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Japonesa',
     dietaryTags: [],
     price: '$15.75',
+    // foodishCategory: 'ramen', // No hay categoría 'ramen' explícita, se usará imagen local
   },
   {
     id: '23',
@@ -309,6 +316,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Española',
     dietaryTags: [],
     price: '$25.00',
+    foodishCategory: 'rice',
   },
   {
     id: '26',
@@ -353,6 +361,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Americana',
     dietaryTags: [],
     price: '$14.00',
+    foodishCategory: 'burger',
   },
   {
     id: '30',
@@ -397,6 +406,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Brasileña',
     dietaryTags: [],
     price: '$20.00',
+    // foodishCategory: 'rice', // Podría ser 'rice', pero es un guiso complejo. Mejor local.
   },
   {
     id: '34',
@@ -408,6 +418,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Postre',
     dietaryTags: ['vegetariano'],
     price: '$9.00',
+    foodishCategory: 'dessert',
   },
   {
     id: '35',
@@ -463,6 +474,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Japonesa',
     dietaryTags: [],
     price: '$15.50',
+    foodishCategory: 'rice',
   },
   {
     id: '40',
@@ -474,6 +486,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Postre',
     dietaryTags: ['vegetariano'],
     price: '$9.50',
+    foodishCategory: 'dessert',
   },
   {
     id: '41',
@@ -485,6 +498,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Coreana',
     dietaryTags: [],
     price: '$17.00',
+    foodishCategory: 'rice',
   },
   {
     id: '42',
@@ -496,6 +510,7 @@ export const allDishes: Dish[] = [
     cuisine: 'Postre',
     dietaryTags: ['vegetariano'],
     price: '$7.50',
+    foodishCategory: 'dessert',
   },
   {
     id: '43',
@@ -507,5 +522,7 @@ export const allDishes: Dish[] = [
     cuisine: 'India',
     dietaryTags: ['vegetariano', 'vegano (si no se usa ghee)'],
     price: '$6.50',
+    foodishCategory: 'samosa',
   }
 ];
+

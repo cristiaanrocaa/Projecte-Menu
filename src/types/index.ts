@@ -1,3 +1,4 @@
+
 export interface Dish {
   id: string;
   name: string;
@@ -8,4 +9,6 @@ export interface Dish {
   cuisine: string;
   dietaryTags: string[]; // e.g., "vegan", "gluten-free", "spicy"
   price?: string;
+  foodishCategory?: string; // Categoria para Foodish API (ej: 'pizza', 'burger')
 }
+
