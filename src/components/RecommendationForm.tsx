@@ -1,7 +1,7 @@
 'use client';
 
 import { useActionState } from 'react'; 
-import { useFormStatus } from 'react-dom'; // Corregido: useFormStatus se importa desde react-dom
+import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { getDishRecommendations, type RecommendationActionState } from '@/app/recommendations/actions';
 import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Loader2 } from 'lucide-react';
 
 const initialState: RecommendationActionState = {
   message: null,
@@ -22,8 +22,17 @@ function SubmitButton() {
   const { pending } = useFormStatus();
   return (
     <Button type="submit" disabled={pending} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-      {pending ? 'Obteniendo Recomendaciones...' : 'Obtener Mis Recomendaciones'}
-      {!pending && <Sparkles className="ml-2 h-5 w-5" />}
+      {pending ? (
+        <>
+          <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+          Obteniendo Recomendaciones...
+        </>
+      ) : (
+        <>
+          Obtener Mis Recomendaciones
+          <Sparkles className="ml-2 h-5 w-5" />
+        </>
+      )}
     </Button>
   );
 }
@@ -33,9 +42,9 @@ export default function RecommendationForm() {
   const { toast } = useToast();
 
   useEffect(() => {
-    if (state.message) {
+    if (state.message && !state.recommendations) { // Only toast messages that are not success with recommendations
       toast({
-        title: state.isError ? 'Error' : 'Actualización de Recomendación',
+        title: state.isError ? 'Error' : 'Actualización',
         description: state.message,
         variant: state.isError ? 'destructive' : 'default',
       });

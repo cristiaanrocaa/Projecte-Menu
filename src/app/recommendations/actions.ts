@@ -6,7 +6,7 @@ import { allDishes } from '@/data/dishes';
 import { z } from 'zod';
 
 const RecommendationFormSchema = z.object({
-  preferences: z.string().min(5, { message: "Las preferencias deben tener al menos 5 caracteres." }),
+  preferences: z.string().min(5, { message: "Por favor, describe tus preferencias con al menos 5 caracteres." }),
   dietaryRestrictions: z.string().optional(),
   searchHistory: z.string().optional(),
 });
@@ -45,7 +45,7 @@ export async function getDishRecommendations(
 
   const input: RecommendDishesInput = {
     preferences: validatedFields.data.preferences,
-    dietaryRestrictions: validatedFields.data.dietaryRestrictions || '',
+    dietaryRestrictions: validatedFields.data.dietaryRestrictions || 'ninguna',
     searchHistory: validatedFields.data.searchHistory || '',
     availableDishes: dishNames,
   };
@@ -53,16 +53,30 @@ export async function getDishRecommendations(
   try {
     const result: RecommendDishesOutput = await recommendDishes(input);
     if (result.dishes && result.dishes.length > 0) {
-      return {
-        message: "¡Aquí tienes tus recomendaciones personalizadas!",
-        recommendations: result.dishes,
-        isError: false,
-      };
+      // Filter out any recommendations that don't match exactly with our dish list
+      const validRecommendations = result.dishes.filter(rec => dishNames.includes(rec));
+      
+      if (validRecommendations.length > 0) {
+        return {
+          message: "¡Aquí tienes tus recomendaciones personalizadas!",
+          recommendations: validRecommendations,
+          isError: false,
+          errors: {},
+        };
+      } else {
+         return {
+          message: "No pude encontrar recomendaciones exactas en nuestro menú. ¡Intenta ser más específico con tus preferencias!",
+          recommendations: [],
+          isError: false,
+          errors: {},
+        };
+      }
     } else {
       return {
         message: "No se encontraron recomendaciones basadas en tus criterios. ¡Intenta ampliar tus preferencias!",
         recommendations: [],
-        isError: false, // Not an error, just no results
+        isError: false,
+        errors: {},
       };
     }
   } catch (error) {
@@ -71,6 +85,7 @@ export async function getDishRecommendations(
       message: "Ocurrió un error al buscar recomendaciones. Por favor, inténtalo de nuevo más tarde.",
       recommendations: null,
       isError: true,
+      errors: {},
     };
   }
 }
