@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { Leaf, WheatOff, Zap, Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 interface DishCardProps {
   dish: Dish;
@@ -84,7 +85,7 @@ const DishCard = ({ dish }: DishCardProps) => {
       setCurrentAttemptType('local');
     } else if (currentAttemptType === 'local') {
       // Local image (either primary or as fallback) failed in <Image/>, use placeholder
-      setImageUrlToDisplay(`https://placehold.co/600x400.png`);
+      setImageUrlToDisplay(`https://placehold.co/600x400.png?text=Error`);
       setImageHintToDisplay('image error');
       setCurrentAttemptType('placeholder');
     }
@@ -94,48 +95,50 @@ const DishCard = ({ dish }: DishCardProps) => {
   const isFoodishImage = imageUrlToDisplay.startsWith('https://foodish-api.com');
 
   return (
-    <Card className="group flex h-full flex-col overflow-hidden rounded-lg shadow-lg transition-shadow duration-300 ease-in-out">
-      <CardHeader className="p-0">
-        <div className="aspect-video relative w-full bg-muted/30">
-          {isLoadingApi && currentAttemptType === 'api' ? (
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            </div>
-          ) : (
-            <Image
-              key={imageUrlToDisplay} // Force re-render if src changes, especially for API images
-              src={imageUrlToDisplay}
-              alt={dish.name}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              style={{ objectFit: 'cover' }}
-              data-ai-hint={imageHintToDisplay}
-              className="transition-transform duration-300 group-hover:scale-105"
-              onError={handleImageError}
-              unoptimized={isFoodishImage}
-            />
-          )}
-        </div>
-      </CardHeader>
-      <CardContent className="p-4 flex-grow">
-        <CardTitle className="font-headline text-xl mb-2 text-primary">{dish.name}</CardTitle>
-        <CardDescription className="text-sm text-muted-foreground mb-3 min-h-[3em] line-clamp-2">{dish.description}</CardDescription>
-        <div className="flex flex-wrap gap-2 mb-2">
-          {dish.dietaryTags.map((tag) => (
-            <Badge key={tag} variant="outline" className="text-xs flex items-center gap-1 border-accent text-accent">
-              <DietaryIcon tag={tag} />
-              {tag}
-            </Badge>
-          ))}
-        </div>
-         <p className="text-xs text-muted-foreground"><span className="font-semibold">Cocina:</span> {dish.cuisine}</p>
-      </CardContent>
-      {dish.price && (
-        <CardFooter className="p-4 pt-0">
-          <p className="text-lg font-semibold text-accent">{dish.price}</p>
-        </CardFooter>
-      )}
-    </Card>
+    <Link href={`/dish/${dish.id}`} className="group block h-full">
+      <Card className="flex h-full flex-col overflow-hidden rounded-lg shadow-lg transition-shadow duration-300 ease-in-out h-full group-hover:shadow-primary/20 group-hover:border-primary/50">
+        <CardHeader className="p-0">
+          <div className="aspect-video relative w-full bg-muted/30">
+            {isLoadingApi && currentAttemptType === 'api' ? (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              </div>
+            ) : (
+              <Image
+                key={imageUrlToDisplay} // Force re-render if src changes, especially for API images
+                src={imageUrlToDisplay}
+                alt={dish.name}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                style={{ objectFit: 'cover' }}
+                data-ai-hint={imageHintToDisplay}
+                className="transition-transform duration-300 group-hover:scale-105"
+                onError={handleImageError}
+                unoptimized={isFoodishImage}
+              />
+            )}
+          </div>
+        </CardHeader>
+        <CardContent className="p-4 flex-grow">
+          <CardTitle className="font-headline text-xl mb-2 text-primary">{dish.name}</CardTitle>
+          <CardDescription className="text-sm text-muted-foreground mb-3 min-h-[3em] line-clamp-2">{dish.description}</CardDescription>
+          <div className="flex flex-wrap gap-2 mb-2">
+            {dish.dietaryTags.map((tag) => (
+              <Badge key={tag} variant="outline" className="text-xs flex items-center gap-1 border-accent text-accent">
+                <DietaryIcon tag={tag} />
+                {tag}
+              </Badge>
+            ))}
+          </div>
+           <p className="text-xs text-muted-foreground"><span className="font-semibold">Cocina:</span> {dish.cuisine}</p>
+        </CardContent>
+        {dish.price && (
+          <CardFooter className="p-4 pt-0">
+            <p className="text-lg font-semibold text-accent">{dish.price}</p>
+          </CardFooter>
+        )}
+      </Card>
+    </Link>
   );
 };
 
