@@ -28,92 +28,82 @@ const DietaryIcon = ({ tag }: { tag: string }) => {
 };
 
 const DishCard = ({ dish }: DishCardProps) => {
-  const [imageUrlToDisplay, setImageUrlToDisplay] = useState<string>(dish.imageUrl);
-  const [imageHintToDisplay, setImageHintToDisplay] = useState<string>(dish.imageHint || dish.name.toLowerCase());
-  const [isLoadingApi, setIsLoadingApi] = useState<boolean>(false);
-  const [currentAttemptType, setCurrentAttemptType] = useState<'api' | 'local' | 'placeholder'>(dish.foodishCategory ? 'api' : 'local');
+  const [imageUrl, setImageUrl] = useState(dish.imageUrl); // Start with local URL
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
-    // Initialize states based on whether foodishCategory is present
-    setImageUrlToDisplay(dish.imageUrl); // Default to local
-    setImageHintToDisplay(dish.imageHint || dish.name.toLowerCase());
-    setCurrentAttemptType(dish.foodishCategory ? 'api' : 'local');
-    setIsLoadingApi(!!dish.foodishCategory);
+    setIsLoading(true);
+    setHasError(false);
 
     if (dish.foodishCategory) {
       fetch(`https://foodish-api.com/api/images/${dish.foodishCategory}/`)
         .then(res => {
-          if (!res.ok) {
-            throw new Error('Foodish API request failed');
-          }
+          if (!res.ok) throw new Error('API fetch failed');
           return res.json();
         })
         .then(data => {
           if (isMounted && data.image) {
-            setImageUrlToDisplay(data.image);
-            setImageHintToDisplay(dish.foodishCategory!);
-            // currentAttemptType remains 'api'
-          } else if (isMounted) {
-            // API successful but no image, or component unmounted, use local
-            setCurrentAttemptType('local'); // Fallback to local image (already set as default)
+            setImageUrl(data.image); // Set API image URL
+          } else {
+             if(isMounted) setImageUrl(dish.imageUrl); // Fallback to local if API gives no image
           }
         })
         .catch(() => {
-          if (isMounted) {
-            // API fetch failed, use local image (already set as default)
-            setCurrentAttemptType('local');
-          }
+          if (isMounted) setImageUrl(dish.imageUrl); // Fallback to local on API error
         })
         .finally(() => {
-          if (isMounted) {
-            setIsLoadingApi(false);
-          }
+          if(isMounted) setIsLoading(false);
         });
+    } else {
+      setImageUrl(dish.imageUrl); // No category, use local image
+      setIsLoading(false);
     }
 
     return () => {
       isMounted = false;
     };
-  }, [dish.id, dish.foodishCategory, dish.imageUrl, dish.imageHint, dish.name]); // dish.id ensures re-run for new dish
+  }, [dish.id, dish.foodishCategory, dish.imageUrl]);
 
   const handleImageError = () => {
-    if (currentAttemptType === 'api') {
-      // Foodish API image failed in <Image/>, try local fallback
-      setImageUrlToDisplay(dish.imageUrl);
-      setImageHintToDisplay(dish.imageHint || dish.name.toLowerCase());
-      setCurrentAttemptType('local');
-    } else if (currentAttemptType === 'local') {
-      // Local image (either primary or as fallback) failed in <Image/>, use placeholder
-      setImageUrlToDisplay(`https://placehold.co/600x400.png?text=Error`);
-      setImageHintToDisplay('image error');
-      setCurrentAttemptType('placeholder');
+    // This handles errors from BOTH API and local image attempts
+    if (imageUrl !== dish.imageUrl) {
+      // If the failing image was from the API, try the local one.
+      setImageUrl(dish.imageUrl);
+    } else {
+      // If the local one also fails (or was the first to fail), set error state.
+      setHasError(true);
     }
-    // If currentAttemptType is 'placeholder' and it errors, do nothing to prevent loops.
   };
   
-  const isFoodishImage = imageUrlToDisplay.startsWith('https://foodish-api.com');
+  const imageToShow = hasError 
+    ? `https://placehold.co/600x400/EEE/31343C?text=Imagen+no+disponible` 
+    : imageUrl;
+
+  const isFoodishImage = imageToShow.startsWith('https://foodish-api.com');
 
   return (
     <Link href={`/dish/${dish.id}`} className="group block h-full">
       <Card className="flex h-full flex-col overflow-hidden rounded-lg shadow-lg transition-shadow duration-300 ease-in-out h-full group-hover:shadow-primary/20 group-hover:border-primary/50">
         <CardHeader className="p-0">
           <div className="aspect-video relative w-full bg-muted/30">
-            {isLoadingApi && currentAttemptType === 'api' ? (
+            {isLoading && !hasError ? (
               <div className="absolute inset-0 flex items-center justify-center">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
               </div>
             ) : (
               <Image
-                key={imageUrlToDisplay} // Force re-render if src changes, especially for API images
-                src={imageUrlToDisplay}
+                key={imageToShow} // Force re-render if src changes
+                src={imageToShow}
                 alt={dish.name}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 style={{ objectFit: 'cover' }}
-                data-ai-hint={imageHintToDisplay}
+                data-ai-hint={dish.imageHint || dish.name.toLowerCase()}
                 className="transition-transform duration-300 group-hover:scale-105"
                 onError={handleImageError}
+                onLoad={() => setIsLoading(false)} // Stop loading once an image (API or local) successfully loads
                 unoptimized={isFoodishImage}
               />
             )}
