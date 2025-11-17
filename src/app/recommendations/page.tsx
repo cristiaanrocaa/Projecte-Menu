@@ -1,13 +1,13 @@
 'use client';
 
 import RecommendationForm from '@/components/RecommendationForm';
-import { useActionState, useTransition } from 'react';
+import { useActionState } from 'react';
 import { getDishRecommendations, type RecommendationActionState } from './actions';
 import DishCard from '@/components/DishCard';
 import { allDishes } from '@/data/dishes';
 import type { Dish } from '@/types';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Lightbulb, Info } from "lucide-react";
+import { Info } from "lucide-react";
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -50,7 +50,7 @@ export default function RecommendationsPage() {
 
   return (
     <div className="space-y-10">
-      <RecommendationForm />
+      <RecommendationForm formAction={formAction} state={state} />
       
       {isPending && <RecommendationsSkeleton />}
 

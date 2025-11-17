@@ -1,22 +1,15 @@
 'use client';
 
-import { useActionState } from 'react'; 
 import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { getDishRecommendations, type RecommendationActionState } from '@/app/recommendations/actions';
+import type { RecommendationActionState } from '@/app/recommendations/actions';
 import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Sparkles, Loader2 } from 'lucide-react';
-
-const initialState: RecommendationActionState = {
-  message: null,
-  recommendations: null,
-  isError: false,
-};
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -37,17 +30,27 @@ function SubmitButton() {
   );
 }
 
-export default function RecommendationForm() {
-  const [state, formAction] = useActionState(getDishRecommendations, initialState);
+interface RecommendationFormProps {
+  formAction: (payload: FormData) => void;
+  state: RecommendationActionState;
+}
+
+export default function RecommendationForm({ formAction, state }: RecommendationFormProps) {
   const { toast } = useToast();
 
   useEffect(() => {
-    if (state.message && !state.recommendations) { // Only toast messages that are not success with recommendations
+    if (state.message && state.isError) {
       toast({
-        title: state.isError ? 'Error' : 'Actualización',
+        title: 'Error',
         description: state.message,
-        variant: state.isError ? 'destructive' : 'default',
+        variant: 'destructive',
       });
+    } else if (state.message && state.recommendations && state.recommendations.length === 0) {
+        toast({
+            title: 'Información',
+            description: state.message,
+            variant: 'default',
+        });
     }
   }, [state, toast]);
 
