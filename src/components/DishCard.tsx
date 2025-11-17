@@ -18,9 +18,9 @@ const DietaryIcon = ({ tag }: { tag: string }) => {
     case 'vegan':
     case 'vegetarian':
       return <Leaf className="h-4 w-4 text-green-600" />;
-    case 'gluten-free':
+    case 'sin gluten':
       return <WheatOff className="h-4 w-4 text-yellow-600" />;
-    case 'spicy':
+    case 'picante':
       return <Zap className="h-4 w-4 text-red-600" />;
     default:
       return null;
